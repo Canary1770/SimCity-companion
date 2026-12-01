@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My SimCity">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>My SimCity Companion</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f1f5f9;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;opacity:.8;font-weight:700}.headrow{display:flex;justify-content:space-between;align-items:center;margin-top:7px}h1{font-size:26px;margin:0}.level{background:#ffffff20;border:1px solid #ffffff55;border-radius:14px;padding:8px 12px;font-weight:700}
+main{padding:16px;max-width:700px;margin:auto}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px}.tabs button.active{color:var(--blue);font-weight:700}.tabs span{font-size:20px}
+.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px #0f172a08}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f8fafc;border-radius:13px;padding:12px}.stat label,.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.stat input,.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:white;color:var(--ink)}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--blue);color:white;font-weight:700;font-size:14px}.btn.secondary{background:#eaf1ff;color:#1d4ed8}.btn.danger{background:#fee2e2;color:#991b1b}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px;line-height:1.45}.screenshot{width:100%;max-height:250px;object-fit:contain;background:#f8fafc;border-radius:12px;margin-top:10px}.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .name{flex:1;font-weight:600}.item input{width:76px;padding:8px;border:1px solid var(--line);border-radius:9px;font:inherit}.small{font-size:12px;color:var(--muted)}.empty{padding:14px;text-align:center;color:var(--muted);font-size:13px}.timer{font-variant-numeric:tabular-nums;font-weight:700;color:#1d4ed8}.pill{font-size:11px;background:#eff6ff;color:#1d4ed8;border-radius:99px;padding:4px 8px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">SIMCITY BUILDIT • COMPANION</div><div class="headrow"><h1>My City</h1><div class="level">LEVEL <span id="headLevel">32</span></div></div></header>
+<main>
+<section class="page active" id="dashboard">
+ <div class="card"><h2>City dashboard</h2><div class="grid">
+  <div class="stat"><label>City level</label><input id="level" type="number" min="1" value="32"></div>
+  <div class="stat"><label>Population</label><input id="population" inputmode="numeric" placeholder="Enter amount"></div>
+  <div class="stat"><label>Simoleons</label><input id="simoleons" inputmode="numeric" placeholder="Enter amount"></div>
+  <div class="stat"><label>SimCash</label><input id="simcash" inputmode="numeric" placeholder="Enter amount"></div>
+  <div class="stat"><label>Storage used</label><input id="storage" inputmode="numeric" placeholder="e.g. 420 / 500"></div>
+  <div class="stat"><label>Current goal</label><input id="goal" placeholder="e.g. expand land"></div>
+ </div><p class="muted">Your entries are saved on this device automatically.</p></div>
+ <div class="card"><h2>Game screenshot</h2><p class="muted">Choose a screenshot from Photos to keep it alongside your city notes. You can use iPhone Live Text in Photos to copy visible figures, then enter them above.</p><input id="photo" type="file" accept="image/*"><img id="preview" class="screenshot" hidden alt="Selected game screenshot"><div class="btnrow" style="margin-top:10px"><button class="btn secondary" id="clearPhoto">Remove screenshot</button></div></div>
+ <div class="card"><h2>City notes</h2><div class="field"><textarea id="notes" rows="3" placeholder="What are you saving for? What needs upgrading?"></textarea></div></div>
+</section>
+<section class="page" id="inventory">
+ <div class="card"><h2>Materials inventory</h2><p class="muted">Add the items you want to track, then update quantities as your city changes.</p>
+  <div class="field"><label>Material name</label><input id="matName" placeholder="e.g. Nails, Planks, Metal"></div><div class="field"><label>Quantity</label><input id="matQty" type="number" min="0" inputmode="numeric" placeholder="0"></div><button class="btn" id="addMaterial">Add material</button>
+ </div><div class="card"><h2>Your materials</h2><div id="materialsList" class="empty">No materials added yet.</div></div>
+</section>
+<section class="page" id="production">
+ <div class="card"><h2>Production tracker</h2><p class="muted">Create simple countdowns for factory items. Keep the app open to see the live countdown; reminders/notifications are not enabled in this starter version.</p>
+  <div class="field"><label>Item being produced</label><input id="prodName" placeholder="e.g. Shovel"></div><div class="field"><label>Production time (minutes)</label><input id="prodMinutes" type="number" min="1" inputmode="numeric" placeholder="e.g. 5"></div><button class="btn" id="startProduction">Start timer</button>
+ </div><div class="card"><h2>Active timers</h2><div id="timersList" class="empty">No production timers running.</div></div>
+</section>
+<section class="page" id="planner">
+ <div class="card"><h2>Upgrade planner</h2><p class="muted">Record what an upgrade requires and tick off each material as you collect it.</p>
+  <div class="field"><label>Upgrade or project</label><input id="planName" placeholder="e.g. Residential upgrade"></div>
+  <div class="field"><label>Required materials (one per line)</label><textarea id="planItems" rows="4" placeholder="2 nails&#10;1 plank&#10;3 metal"></textarea></div><button class="btn" id="addPlan">Save project</button>
+ </div><div class="card"><h2>Your projects</h2><div id="plansList" class="empty">No projects saved yet.</div></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="active" data-page="dashboard"><span>🏙️</span>City</button>
+ <button data-page="inventory"><span>📦</span>Materials</button>
+ <button data-page="production"><span>⏱️</span>Production</button>
+ <button data-page="planner"><span>🛠️</span>Planner</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const state=JSON.parse(localStorage.getItem('simcity-companion')||'{}');
+state.materials ||= []; state.timers ||= []; state.plans ||= [];
+['level','population','simoleons','simcash','storage','goal','notes'].forEach(id=>{if(state[id]!==undefined)$(id).value=state[id]});
+function save(){['level','population','simoleons','simcash','storage','goal','notes'].forEach(id=>state[id]=$(id).value);localStorage.setItem('simcity-companion',JSON.stringify(state));$('headLevel').textContent=$('level').value||'32'}
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',save));save();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))});
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('preview').src=r.result;$('preview').hidden=false;state.photo=r.result;localStorage.setItem('simcity-companion',JSON.stringify(state))};r.readAsDataURL(f)};
+if(state.photo){$('preview').src=state.photo;$('preview').hidden=false}
+$('clearPhoto').onclick=()=>{delete state.photo;$('preview').hidden=true;$('photo').value='';localStorage.setItem('simcity-companion',JSON.stringify(state))};
+function renderMaterials(){$('materialsList').innerHTML='';if(!state.materials.length){$('materialsList').className='empty';$('materialsList').textContent='No materials added yet.';return}$('materialsList').className='';state.materials.forEach((m,i)=>{const row=document.createElement('div');row.className='item';row.innerHTML=`<div class="name"></div><input type="number" min="0" value="${m.qty}"><button class="btn danger">×</button>`;row.querySelector('.name').textContent=m.name;row.querySelector('input').onchange=e=>{m.qty=Math.max(0,+e.target.value);persist()};row.querySelector('button').onclick=()=>{state.materials.splice(i,1);persist()};$('materialsList').append(row)})}
+function persist(){localStorage.setItem('simcity-companion',JSON.stringify(state));renderMaterials();renderPlans();renderTimers()}
+$('addMaterial').onclick=()=>{let name=$('matName').value.trim(),qty=+$('matQty').value;if(!name)return;let old=state.materials.find(m=>m.name.toLowerCase()===name.toLowerCase());if(old)old.qty+=qty;else state.materials.push({name,qty});$('matName').value='';$('matQty').value='';persist()};
+$('startProduction').onclick=()=>{let name=$('prodName').value.trim(),mins=+$('prodMinutes').value;if(!name||mins<1)return;state.timers.push({name,end:Date.now()+mins*60000});$('prodName').value='';$('prodMinutes').value='';persist()};
+function renderTimers(){$('timersList').innerHTML='';state.timers=state.timers.filter(t=>t.end>Date.now()-86400000);if(!state.timers.length){$('timersList').className='empty';$('timersList').textContent='No production timers running.';return}$('timersList').className='';state.timers.forEach((t,i)=>{let row=document.createElement('div');row.className='item';let left=Math.max(0,t.end-Date.now());let mins=Math.floor(left/60000),secs=Math.floor(left/1000)%60;row.innerHTML=`<div class="name"></div><div class="timer">${mins}:${String(secs).padStart(2,'0')}</div><button class="btn secondary">Done</button>`;row.querySelector('.name').textContent=t.name;row.querySelector('button').onclick=()=>{state.timers.splice(i,1);persist()};$('timersList').append(row)})}
+$('addPlan').onclick=()=>{let name=$('planName').value.trim(),items=$('planItems').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!name)return;state.plans.push({name,items,done:[]});$('planName').value='';$('planItems').value='';persist()};
+function renderPlans(){$('plansList').innerHTML='';if(!state.plans.length){$('plansList').className='empty';$('plansList').textContent='No projects saved yet.';return}$('plansList').className='';state.plans.forEach((p,i)=>{let box=document.createElement('div');box.className='item';box.style.display='block';let title=document.createElement('strong');title.textContent=p.name;box.append(title);p.items.forEach((it,j)=>{let lab=document.createElement('label');lab.style.display='block';lab.style.padding='7px 0';let cb=document.createElement('input');cb.type='checkbox';cb.checked=p.done.includes(j);cb.onchange=()=>{p.done=cb.checked?[...p.done,j]:p.done.filter(x=>x!==j);persist()};lab.append(cb,document.createTextNode(' '+it));box.append(lab)});let del=document.createElement('button');del.className='btn danger';del.textContent='Delete project';del.onclick=()=>{state.plans.splice(i,1);persist()};box.append(del);$('plansList').append(box)})}
+renderMaterials();renderPlans();renderTimers();setInterval(renderTimers,1000);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
